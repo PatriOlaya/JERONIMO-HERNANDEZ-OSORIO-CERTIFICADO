@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificado – Jerónimo Hernández Osorio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .page {
+    width: 900px;
+    height: 640px;
+    position: relative;
+    background: linear-gradient(145deg, #fff9f0 0%, #fff3e0 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  /* ---- decorative corner shapes ---- */
+  .corner {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .corner.tl { top: -60px; left: -60px; background: #ff6b6b; }
+  .corner.tr { top: -60px; right: -60px; background: #ffd93d; }
+  .corner.bl { bottom: -60px; left: -60px; background: #6bcb77; }
+  .corner.br { bottom: -60px; right: -60px; background: #4d96ff; }
+
+  /* ---- zigzag border ---- */
+  .border-frame {
+    position: absolute;
+    inset: 18px;
+    border: 4px dashed rgba(255,107,107,0.35);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  /* ---- stars scattered ---- */
+  .star {
+    position: absolute;
+    font-size: 22px;
+    animation: twinkle 2.5s infinite alternate;
+    opacity: 0.75;
+  }
+  @keyframes twinkle {
+    from { transform: scale(1) rotate(0deg); opacity: 0.6; }
+    to   { transform: scale(1.25) rotate(15deg); opacity: 1; }
+  }
+  .s1 { top: 48px; left: 80px; animation-delay: 0s; }
+  .s2 { top: 55px; right: 90px; animation-delay: 0.4s; }
+  .s3 { bottom: 60px; left: 110px; animation-delay: 0.8s; }
+  .s4 { bottom: 52px; right: 80px; animation-delay: 1.2s; }
+  .s5 { top: 130px; left: 40px; animation-delay: 0.3s; font-size: 14px; }
+  .s6 { top: 120px; right: 44px; animation-delay: 0.9s; font-size: 14px; }
+  .s7 { top: 48px; left: 50%; margin-left: -11px; animation-delay: 0.6s; font-size: 16px; }
+
+  /* ---- rocket left decoration ---- */
+  .rocket-deco {
+    position: absolute;
+    left: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 56px;
+    opacity: 0.55;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+  }
+
+  /* ---- cat right decoration ---- */
+  .cat-deco {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 56px;
+    opacity: 0.55;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+  }
+
+  /* ---- main content ---- */
+  .content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .logo-emoji {
+    font-size: 52px;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  }
+
+  .brand {
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: #ff6b6b;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .title-cert {
+    font-family: 'Fredoka One', cursive;
+    font-size: 42px;
+    color: #2d2d2d;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .divider {
+    width: 220px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff);
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+
+  .otorgado {
+    font-size: 14px;
+    color: #999;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .nombre {
+    font-family: 'Fredoka One', cursive;
+    font-size: 36px;
+    color: #ff6b6b;
+    margin-bottom: 14px;
+    text-shadow: 1px 2px 0 rgba(255,107,107,0.15);
+  }
+
+  .descripcion {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 20px;
+  }
+
+  .descripcion strong {
+    color: #333;
+    font-weight: 800;
+  }
+
+  .logros {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .logro {
+    background: linear-gradient(135deg, #fff, #fff8f0);
+    border: 2px solid #ffd93d;
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .footer-row {
+    display: flex;
+    gap: 60px;
+    align-items: flex-end;
+  }
+
+  .firma-bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .firma-linea {
+    width: 120px;
+    height: 2px;
+    background: #ddd;
+    margin-bottom: 4px;
+  }
+
+  .firma-nombre {
+    font-size: 12px;
+    font-weight: 800;
+    color: #444;
+  }
+
+  .firma-cargo {
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .fecha {
+    font-size: 12px;
+    color: #bbb;
+    font-style: italic;
+  }
+
+  .badge {
+    position: absolute;
+    bottom: 26px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  /* ---- top colored bar ---- */
+  .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, #ff6b6b 0%, #ffd93d 33%, #6bcb77 66%, #4d96ff 100%);
+    border-radius: 24px 24px 0 0;
+  }
+  .bottom-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, #4d96ff 0%, #6bcb77 33%, #ffd93d 66%, #ff6b6b 100%);
+    border-radius: 0 0 24px 24px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-bar"></div>
+  <div class="bottom-bar"></div>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="border-frame"></div>
+
+  <span class="star s1">⭐</span>
+  <span class="star s2">🌟</span>
+  <span class="star s3">✨</span>
+  <span class="star s4">⭐</span>
+  <span class="star s5">💫</span>
+  <span class="star s6">💫</span>
+  <span class="star s7">🌟</span>
+
+  <div class="rocket-deco">🚀</div>
+  <div class="cat-deco">🎮</div>
+
+  <div class="content">
+    <div class="logo-emoji">🐱‍💻</div>
+    <div class="brand">Codikids · Level 1</div>
+
+    <div class="title-cert">Certificado de<br>Logro Creativo</div>
+    <div class="subtitle">Programación Scratch · Nivel Básico</div>
+
+    <div class="divider"></div>
+
+    <div class="otorgado">Este certificado se otorga con orgullo a</div>
+    <div class="nombre">Jerónimo Hernández Osorio</div>
+
+    <div class="descripcion">
+      Por completar exitosamente el <strong>Nivel 1 de Codikids</strong>,
+      demostrando creatividad, perseverancia y pasión por la programación.
+      Ya eres un <strong>¡creador de videojuegos!</strong>
+    </div>
+
+    <div class="logros">
+      <div class="logro">🎯 Programación con Scratch</div>
+      <div class="logro">🔁 Bucles y animaciones</div>
+      <div class="logro">🕹️ Controles de movimiento</div>
+      <div class="logro">🎮 Videojuego propio</div>
+    </div>
+
+    <div class="footer-row">
+      <div class="firma-bloque">
+        <div class="firma-linea"></div>
+        <div class="firma-nombre">Patricia Rodríguez Olaya</div>
+        <div class="firma-cargo">Instructora · Fundadora</div>
+      </div>
+      <div class="firma-bloque">
+        <div class="fecha">Ibagué, junio 2026</div>
+        <div class="firma-linea"></div>
+        <div class="firma-nombre">CODIKIDS ONLINE</div>
+        <div class="firma-cargo">Academia Virtual de Programación</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
